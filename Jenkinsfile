@@ -59,6 +59,7 @@ pipeline {
             steps {
                 script {
                     echo "Pushing image to ECR"
+                    sh "docker push $ECR_REGISTRY/$ECR_REPO:$Image_name "
                     
                 }
             }
