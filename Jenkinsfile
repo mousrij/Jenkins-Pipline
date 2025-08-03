@@ -47,9 +47,9 @@ pipeline {
             steps {
                 script {
                     echo "deploying"
-                    //   withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'my_aws_credential']]){
-                    //         sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin  ecr_registry
-                    //   }
+                      withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-ecr-creds']]){
+                            sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin  $ECR_REGISTRY
+                      }
 
                 }
             }
