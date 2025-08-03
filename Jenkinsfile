@@ -78,7 +78,7 @@ pipeline {
                     echo "commit to gitlab version"
                     sh 'git config --global user.email "jenkins@gmail.com"'
                     sh 'git config --global user.name "jenkins"'
-
+                    sh 'git remote -v'
                     sh 'git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git'
 
                         // Stage and commit changes
