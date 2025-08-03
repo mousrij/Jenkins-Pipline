@@ -64,5 +64,34 @@ pipeline {
                 }
             }
         }
+
+        stage("git commit version"){
+            steps {
+                script {
+                    withCredentials([usernamePassword(
+                        credentialsId: 'gitlab', 
+                        passwordVariable: 'PASS', 
+                        usernameVariable: 'USER'
+                    )]){
+
+                    }
+                    echo "commit to gitlab version"
+                    sh 'git config --global user.email "jenkins@gmail.com"'
+                    sh 'git config --global user.name "jenkins"'
+
+                    sh 'git remote --set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git'
+
+                        // Stage and commit changes
+                    sh 'git add .'
+                    sh 'git commit -m "ci: version bump"'
+
+                    // Push the current branch (HEAD) to remote branch `jenkins-jobs`
+                    sh 'git push origin HEAD:jenkins-jobs'
+
+
+
+                }
+            }
+        }
     }   
 }
