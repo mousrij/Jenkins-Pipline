@@ -69,7 +69,7 @@ pipeline {
             steps {
                 script {
                     withCredentials([usernamePassword(
-                        credentialsId: 'gitlab-token', 
+                        credentialsId: 'gitlab', 
                         passwordVariable: 'PASS', 
                         usernameVariable: 'USER'
                     )]){
