@@ -55,10 +55,11 @@ pipeline {
             }
         }
 
-        stage("Push to ECR"){
-            steps{
-                script{
-
+        stage("Push to ECR") {
+            steps {
+                script {
+                    echo "Pushing image to ECR"
+                    
                 }
             }
         }
