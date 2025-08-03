@@ -85,7 +85,6 @@ pipeline {
                     sh 'git add .'
                     sh 'git commit -m "ci: version bump"'
 
-
                     // Push the current branch (HEAD) to remote branch `jenkins-jobs`
                     sh 'git push origin HEAD:master'
 
