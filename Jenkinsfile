@@ -5,6 +5,13 @@ pipeline {
     tools {
         maven "M3"
     }
+    environment {
+        AWS_REGION='eu-north-1'
+        ECR_REGISTRY='909207748992.dkr.ecr.eu-north-1.amazonaws.com'
+        ECR_REPO='jenkins-eks-k8s'
+        
+
+    }
     stages {
         stage("incriment version") {
             steps {
@@ -32,15 +39,26 @@ pipeline {
             steps {
                 script {
                     echo "building image"
-                    //gv.buildImage()
+                    sh "docker build -t $ECR_REGISTRY/$ECR_REPO:$Image_name ."
                 }
             }
         }
-        stage("deploy image") {
+        stage("login to EC2") {
             steps {
                 script {
                     echo "deploying"
-                    //gv.deployApp();
+                    //   withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'my_aws_credential']]){
+                    //         sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin  ecr_registry
+                    //   }
+
+                }
+            }
+        }
+
+        stage("Push to ECR"){
+            steps{
+                script{
+
                 }
             }
         }
