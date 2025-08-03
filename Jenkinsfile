@@ -6,9 +6,9 @@ pipeline {
         stage("incriment version") {
             steps {
                 script {
-                    echo "building app"
+                    echo "incriment version"
                     sh 'mvn build-helper:parse-version versions:set \
-                    -DnewVersion=\${parsedVersion.MajorVersion}.\${parsedVersion.MinorVersion}.\${parsedVersion.IncrementalVersion} \
+                    -DnewVersion=\${parsedVersion.MajorVersion}.\${parsedVersion.MinorVersion}.\${parsedVersion.nextIncrementalVersion} \
                     versions:commit'
                     def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
                     echo matcher
