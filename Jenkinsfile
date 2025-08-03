@@ -3,20 +3,23 @@ def gv
 pipeline {
     agent any
     stages {
-        stage("init") {
+        stage("incriment version") {
             steps {
                 script {
-                    gv = load "script.groovy"
-
-                    echo "Genie informatique"
+                    echo "building app"
+                    sh 'mvn build-helper:parse-version versions:set \
+                    -DnewVersion=\${parsedVersion.MajorVersion}.\${parsedVersion.MinorVersion}.\${parsedVersion.IncrementalVersion} \
+                    versions:commit'
+                    def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
+                    echo matcher
                 }
             }
         }
-        stage("build jar") {
+        stage("build app") {
             steps {
                 script {
                     echo "building jar"
-                    //gv.buildJar()
+                    sh 'mvn package'
                 }
             }
         }
@@ -28,7 +31,7 @@ pipeline {
                 }
             }
         }
-        stage("deploy") {
+        stage("deploy image") {
             steps {
                 script {
                     echo "deploying"
