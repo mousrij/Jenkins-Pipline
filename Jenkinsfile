@@ -69,7 +69,7 @@ pipeline {
             steps {
                 script {
                     withCredentials([usernamePassword(
-                        credentialsId: 'gitlab', 
+                        credentialsId: 'mousrij', 
                         passwordVariable: 'PASS', 
                         usernameVariable: 'USER'
                     )]){
@@ -79,7 +79,7 @@ pipeline {
                     sh 'git config --global user.email "jenkins@gmail.com"'
                     sh 'git config --global user.name "jenkins"'
                     sh 'git remote -v'
-                    sh 'git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git'
+                    sh "git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git"
 
                         // Stage and commit changes
                     sh 'git add .'
