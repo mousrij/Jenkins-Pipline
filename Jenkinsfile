@@ -14,7 +14,9 @@ pipeline {
                     -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} \
                     versions:commit'
                     def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
-                    echo "${matcher[0]}"
+                    def version = matcher[0][1]
+                    env.Image_name = "$version-$BUILD_NUMBER"
+                    echo " image version :   ${env.Image_name}"
                 }
             }
         }
