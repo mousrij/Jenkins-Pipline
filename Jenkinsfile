@@ -7,6 +7,8 @@ pipeline {
             steps {
                 script {
                     gv = load "script.groovy"
+
+                    echo "Genie informatique"
                 }
             }
         }
@@ -30,7 +32,7 @@ pipeline {
             steps {
                 script {
                     echo "deploying"
-                    //gv.deployApp()
+                    //gv.deployApp();
                 }
             }
         }
