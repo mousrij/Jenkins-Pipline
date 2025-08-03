@@ -79,7 +79,7 @@ pipeline {
                     sh 'git config --global user.email "jenkins@gmail.com"'
                     sh 'git config --global user.name "jenkins"'
 
-                    sh 'git remote --set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git'
+                    sh 'git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git'
 
                         // Stage and commit changes
                     sh 'git add .'
