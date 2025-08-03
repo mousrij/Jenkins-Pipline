@@ -2,6 +2,9 @@ def gv
 
 pipeline {
     agent any
+    tools {
+        maven "M3"
+    }
     stages {
         stage("incriment version") {
             steps {
