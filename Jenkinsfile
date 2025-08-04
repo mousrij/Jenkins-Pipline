@@ -96,15 +96,21 @@ pipeline {
             steps{
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
                     script {
+                        // Debug AWS credentials
+                        sh "aws sts get-caller-identity"
+                        
                         // Update kubeconfig to use EKS cluster
                         sh "aws eks update-kubeconfig --region ${AWS_REGION} --name eks-1"
                         
+                        // Test kubectl connection
+                        sh "kubectl cluster-info"
+                        
                         // Create namespace if it doesn't exist
-                        sh "kubectl create namespace test --dry-run=client -o yaml | kubectl apply -f -"
+                        sh "kubectl create namespace test --dry-run=client -o yaml | kubectl apply -f - --validate=false"
                         
                         // Apply Kubernetes manifests
-                        sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -n test -f -"
-                        sh "envsubst < ./kubernetes/service.yaml | kubectl apply -n test -f -"
+                        sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -n test -f - --validate=false"
+                        sh "envsubst < ./kubernetes/service.yaml | kubectl apply -n test -f - --validate=false"
                         
                         // Verify deployment
                         echo "deployments "
