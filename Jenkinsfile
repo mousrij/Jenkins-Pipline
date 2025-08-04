@@ -65,31 +65,25 @@ pipeline {
             }
         }
 
-        stage("git commit version"){
-            steps {
-                script {
+        stages {
+            stage('Git Push with Token') {
+                steps {
                     withCredentials([usernamePassword(
-                        credentialsId: 'gitlab-token-access', 
-                        passwordVariable: 'PASS', 
-                        usernameVariable: 'USER'
-                    )]){
+                        credentialsId: '708f487f-e11a-4ec4-8673-26f0c9cc07e2',
+                        usernameVariable: 'USER',
+                        passwordVariable: 'PASS'
+                    )]) {
+                        sh """
+                            git config --global user.name "jenkins"
+                            git config --global user.email "jenkins@example.com"
 
+                            git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git
+
+                            git add .
+                            git commit -m "ci: version bump"
+                            git push origin HEAD:master
+                        """
                     }
-                    echo "commit to gitlab version"
-                    sh 'git config --global user.email "jenkins@gmail.com"'
-                    sh 'git config --global user.name "jenkins"'
-                    sh 'git remote -v'
-                    sh "git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git"
-
-                        // Stage and commit changes
-                    sh 'git add .'
-                    sh 'git commit -m "ci: version bump"'
-
-                    // Push the current branch (HEAD) to remote branch `jenkins-jobs`
-                    sh 'git push origin HEAD:master'
-
-
-
                 }
             }
         }
