@@ -94,8 +94,8 @@ pipeline {
 
             }
             steps{
-                sh "envsubst < kubernetes/deployment.yaml | kubectl apply -n test -f -"
-                sh "envsubst < kubernetes/service.yaml | kubectl apply -n test -f -"
+                sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -n test -f -"
+                sh "envsubst < ./kubernetes/service.yaml | kubectl apply -n test -f -"
 
                 
 
