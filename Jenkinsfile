@@ -65,27 +65,27 @@ pipeline {
             }
         }
 
-        stages {
-            stage('Git Push with Token') {
-                steps {
-                    withCredentials([usernamePassword(
-                        credentialsId: '708f487f-e11a-4ec4-8673-26f0c9cc07e2',
-                        usernameVariable: 'USER',
-                        passwordVariable: 'PASS'
-                    )]) {
-                        sh """
-                            git config --global user.name "jenkins"
-                            git config --global user.email "jenkins@example.com"
+        
+        stage('Git Push with Token') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: '708f487f-e11a-4ec4-8673-26f0c9cc07e2',
+                    usernameVariable: 'USER',
+                    passwordVariable: 'PASS'
+                )]) {
+                    sh """
+                        git config --global user.name "jenkins"
+                        git config --global user.email "jenkins@example.com"
 
-                            git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git
+                        git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git
 
-                            git add .
-                            git commit -m "ci: version bump"
-                            git push origin HEAD:master
-                        """
-                    }
+                        git add .
+                        git commit -m "ci: version bump"
+                        git push origin HEAD:master
+                    """
                 }
             }
         }
+        
     }   
 }
