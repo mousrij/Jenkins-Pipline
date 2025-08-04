@@ -98,6 +98,7 @@ pipeline {
                     sh ' listing clusters !!! '
                     sh 'aws --version'
                     sh 'aws eks list-clusters'
+                    
                 }
 
 
