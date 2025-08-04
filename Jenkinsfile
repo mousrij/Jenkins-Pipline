@@ -96,8 +96,8 @@ pipeline {
             steps{
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
                     sh ' listing clusters !!! '
-                    sh 'aws --version'
-                    sh 'aws eks list-clusters'
+                    sh 'kubectl --version'
+                    sh 'kubeclt get nodes'
 
                 }
 
