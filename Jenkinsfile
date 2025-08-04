@@ -103,12 +103,10 @@ pipeline {
                         sh "aws eks update-kubeconfig --region ${AWS_REGION} --name eks-1"
                         
                         
-                        // Create namespace if it doesn't exist
-                        sh "kubectl create namespace test"
-                        
+                        // Create namespace if it doesn't exist                        
                         // Apply Kubernetes manifests
-                        sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -n test -f - --validate=false"
-                        sh "envsubst < ./kubernetes/service.yaml | kubectl apply -n test -f - --validate=false"
+                        sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -f - --validate=false"
+                        sh "envsubst < ./kubernetes/service.yaml | kubectl apply -f - --validate=false"
                         
                         // Verify deployment
                         echo "deployments "
