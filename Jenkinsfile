@@ -86,6 +86,23 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy') {
+            environment{
+                CONTAINER_NAME="${ECR_REGISTRY}/${ECR_REPO}"
+                APP_NAME= ${ECR_REPO}
+
+            }
+            steps{
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
+                    sh ' listing clusters !!!'
+                    sh 'aws eks list-clusters'
+                }
+
+
+
+            }
+        }
         
     }   
 }
