@@ -13,79 +13,79 @@ pipeline {
 
     }
     stages {
-        stage("incriment version") {
-            steps {
-                script {
-                    echo "incriment version"
-                    sh 'mvn build-helper:parse-version versions:set \
-                    -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} \
-                    versions:commit'
-                    def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
-                    def version = matcher[0][1]
-                    env.Image_name = "$version-$BUILD_NUMBER"
-                    echo " image version :   ${env.Image_name}"
-                }
-            }
-        }
-        stage("build app") {
-            steps {
-                script {
-                    echo "building jar"
-                    sh 'mvn package'
-                }
-            }
-        }
-        stage("build image") {
-            steps {
-                script {
-                    echo "building image"
-                    sh "docker build -t $ECR_REGISTRY/$ECR_REPO:$Image_name ."
-                }
-            }
-        }
-        stage("login to EC2") {
-            steps {
-                script {
-                    echo "deploying"
-                      withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
-                            sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin  $ECR_REGISTRY"
-                      }
+        // stage("incriment version") {
+        //     steps {
+        //         script {
+        //             echo "incriment version"
+        //             sh 'mvn build-helper:parse-version versions:set \
+        //             -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} \
+        //             versions:commit'
+        //             def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
+        //             def version = matcher[0][1]
+        //             env.Image_name = "$version-$BUILD_NUMBER"
+        //             echo " image version :   ${env.Image_name}"
+        //         }
+        //     }
+        // }
+        // stage("build app") {
+        //     steps {
+        //         script {
+        //             echo "building jar"
+        //             sh 'mvn package'
+        //         }
+        //     }
+        // }
+        // stage("build image") {
+        //     steps {
+        //         script {
+        //             echo "building image"
+        //             sh "docker build -t $ECR_REGISTRY/$ECR_REPO:$Image_name ."
+        //         }
+        //     }
+        // }
+        // stage("login to EC2") {
+        //     steps {
+        //         script {
+        //             echo "deploying"
+        //               withCredentials([[ $class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
+        //                     sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin  $ECR_REGISTRY"
+        //               }
 
-                }
-            }
-        }
+        //         }
+        //     }
+        // }
 
-        stage("Push to ECR") {
-            steps {
-                script {
-                    echo "Pushing image to ECR"
-                    sh "docker push $ECR_REGISTRY/$ECR_REPO:$Image_name "
+        // stage("Push to ECR") {
+        //     steps {
+        //         script {
+        //             echo "Pushing image to ECR"
+        //             sh "docker push $ECR_REGISTRY/$ECR_REPO:$Image_name "
                     
-                }
-            }
-        }
+        //         }
+        //     }
+        // }
 
         
-        stage('Git Push with Token') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'gitlab-token',
-                    usernameVariable: 'USER',
-                    passwordVariable: 'PASS'
-                )]) {
-                    sh """
-                        git config --global user.name "jenkins"
-                        git config --global user.email "jenkins@example.com"
+        // stage('Git Push with Token') {
+        //     steps {
+        //         withCredentials([usernamePassword(
+        //             credentialsId: 'gitlab-token',
+        //             usernameVariable: 'USER',
+        //             passwordVariable: 'PASS'
+        //         )]) {
+        //             sh """
+        //                 git config --global user.name "jenkins"
+        //                 git config --global user.email "jenkins@example.com"
 
-                        git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git
+        //                 git remote set-url origin https://${USER}:${PASS}@gitlab.com/mousrij.ensa/java-pipeline.git
 
-                        git add .
-                        git commit -m "ci: version bump"
-                        git push origin HEAD:master
-                    """
-                }
-            }
-        }
+        //                 git add .
+        //                 git commit -m "ci: version bump"
+        //                 git push origin HEAD:master
+        //             """
+        //         }
+        //     }
+        // }
 
         stage('Deploy') {
             environment{
@@ -98,7 +98,7 @@ pipeline {
                     sh ' listing clusters !!! '
                     sh 'aws --version'
                     sh 'aws eks list-clusters'
-                    
+
                 }
 
 
