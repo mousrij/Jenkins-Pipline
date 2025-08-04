@@ -89,12 +89,15 @@ pipeline {
 
         stage('Deploy') {
             environment{
+                AWS_ACCESS_KEY_ID = credentials('jenkins-aws_access_key_id')
+                AWS_SECRET_ACCESS_KEY = credentials('jenkins-aws_secret_access_key')
+
                 CONTAINER_NAME="${ECR_REGISTRY}/${ECR_REPO}"
                 APP_NAME= "${ECR_REPO}"
 
             }
             steps{
-                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
+                // withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
                     script {
                         // Debug AWS credentials
                         sh "aws sts get-caller-identity"
@@ -116,7 +119,7 @@ pipeline {
                         sh 'kubectl get nodes'
                         sh 'kubectl get pods --all-namespaces'
                     }
-                }
+                // }
             }
         }
         
