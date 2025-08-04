@@ -104,7 +104,7 @@ pipeline {
                         
                         
                         // Create namespace if it doesn't exist
-                        sh "kubectl create namespace test --dry-run=client -o yaml | kubectl apply -f - --validate=false"
+                        sh "kubectl create namespace test"
                         
                         // Apply Kubernetes manifests
                         sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -n test -f - --validate=false"
