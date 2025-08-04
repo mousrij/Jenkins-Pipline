@@ -69,7 +69,7 @@ pipeline {
         stage('Git Push with Token') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: '708f487f-e11a-4ec4-8673-26f0c9cc07e2',
+                    credentialsId: 'gitlab-token',
                     usernameVariable: 'USER',
                     passwordVariable: 'PASS'
                 )]) {
