@@ -101,7 +101,7 @@ pipeline {
 
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
                     echo "deployments "
-                    sh 'kubeclt get deployments -n test'
+                    sh 'kubectl get deployments -n test'
                     sh 'echo "listing clusters !!!"'
                     sh 'aws eks list-clusters --region ${AWS_REGION}'
                     sh 'kubectl get nodes'
