@@ -94,18 +94,26 @@ pipeline {
 
             }
             steps{
-                sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -n test -f -"
-                sh "envsubst < ./kubernetes/service.yaml | kubectl apply -n test -f -"
-
-                
-
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws_jenkins_accesskey']]){
-                    echo "deployments "
-                    sh 'kubectl get deployments -n test'
-                    sh 'echo "listing clusters !!!"'
-                    sh 'aws eks list-clusters --region ${AWS_REGION}'
-                    sh 'kubectl get nodes'
-                    sh 'kubectl get pods --all-namespaces'
+                    script {
+                        // Update kubeconfig to use EKS cluster
+                        sh "aws eks update-kubeconfig --region ${AWS_REGION} --name eks-1"
+                        
+                        // Create namespace if it doesn't exist
+                        sh "kubectl create namespace test --dry-run=client -o yaml | kubectl apply -f -"
+                        
+                        // Apply Kubernetes manifests
+                        sh "envsubst < ./kubernetes/deployment.yaml | kubectl apply -n test -f -"
+                        sh "envsubst < ./kubernetes/service.yaml | kubectl apply -n test -f -"
+                        
+                        // Verify deployment
+                        echo "deployments "
+                        sh 'kubectl get deployments -n test'
+                        sh 'echo "listing clusters !!!"'
+                        sh 'aws eks list-clusters --region ${AWS_REGION}'
+                        sh 'kubectl get nodes'
+                        sh 'kubectl get pods --all-namespaces'
+                    }
                 }
             }
         }
