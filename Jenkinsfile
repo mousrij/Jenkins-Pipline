@@ -90,7 +90,7 @@ pipeline {
         stage('Deploy') {
             environment{
                 CONTAINER_NAME="${ECR_REGISTRY}/${ECR_REPO}"
-                APP_NAME= ${ECR_REPO}
+                APP_NAME= $ECR_REPO
 
             }
             steps{
