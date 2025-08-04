@@ -17,8 +17,11 @@ spec:
       labels:
         app: $APP_NAME
     spec:
+      imagePullSecrets:
+        - name: aws-registry-key
       containers:
       - image: "${ECR_REGISTRY}/${ECR_REPO}:${Image_name}"
         name: $APP_NAME
+        imagePullPolicy: Always
         resources: {}
 status: {}
